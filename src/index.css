@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 93% 8%;
+    --foreground: 222 100% 97%;
+    --card: 225 93% 8%;
+    --card-foreground: 222 100% 97%;
+    --popover: 225 93% 8%;
+    --popover-foreground: 222 100% 97%;
+    --primary: 222 100% 97%;
+    --primary-foreground: 225 93% 8%;
+    --secondary: 225 50% 15%;
+    --secondary-foreground: 222 100% 97%;
+    --muted: 225 50% 15%;
+    --muted-foreground: 222 50% 70%;
+    --accent: 84 100% 50%;
+    --accent-foreground: 225 93% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 50% 20%;
+    --input: 225 50% 20%;
+    --ring: 84 100% 50%;
+    --radius: 0.625rem;
+    --sidebar-background: 225 93% 8%;
+    --sidebar-foreground: 222 100% 97%;
+    --sidebar-primary: 84 100% 50%;
+    --sidebar-primary-foreground: 225 93% 8%;
+    --sidebar-accent: 225 50% 15%;
+    --sidebar-accent-foreground: 222 100% 97%;
+    --sidebar-border: 225 50% 20%;
+    --sidebar-ring: 84 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-navy text-cream;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+@layer components {
+  /* Liquid Glass Effect */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+      rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Texture Overlay */
+  .texture-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.6;
+    mix-blend-mode: lighten;
+    background-image: url('/texture.png');
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Hide texture overlay if image doesn't exist */
+  .texture-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .text-grotesk {
+    font-family: 'Anton', sans-serif;
+  }
+  
+  .font-condiment {
+    font-family: 'Condiment', cursive;
+  }
+}
